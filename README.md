@@ -8,7 +8,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 ### Installation and set-up
 
-A step by step series of instructions on how to get a development env running. This project runs on Python 2.7.
+A step by step series of instructions on how to get a development env running. This project runs on Python 2.10
 * Clone UCT Maths repository
 
 ```
@@ -16,6 +16,8 @@ A step by step series of instructions on how to get a development env running. T
 ```
 
 * Setup your virtualenv
+
+(change to uv project)
 
 Linux:
 
@@ -59,7 +61,7 @@ Windows:
 * Sync database (create tables based on your Django models) and create superuser
 
 ```
-(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ python manage.py makemigrations
+(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ python manage.py makemigrations #doesn't work
 (uctmaths_venv)~/work/uct-maths-competition/uctMaths$ python manage.py migrate
 (uctmaths_venv)~/work/uct-maths-competition/uctMaths$ python manage.py createsuperuser
 ```
@@ -71,9 +73,9 @@ Windows:
 
 * Open another terminal tab at the same time and run
 ```
-(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ python manage.py process_tasks
+(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ python manage.py qcluster
 ```
-This handles background tasks that would be too slow for the server to handle. For example, generating all answer sheets and sending emails to all schools.
+This handles background tasks that would be too slow for the server to handle. For example, generating all answer sheets and sending emails to all schools. (need redis)
 
 If you open [localhost:8000](http://localhost:8000) in your browser you should be able to access the website as users would see it. Open [localhost:8000/admin](http://localhost:8000/admin) to perform admin duties. You need to add yourself as a superuser in order to log in here. 
 
