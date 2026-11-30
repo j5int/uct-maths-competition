@@ -13,7 +13,7 @@ diff-match-patch==20230430
 Django==5.2.19
 django-allauth==0.58.2
 django-import-export==3.3.3
-django-q2
+django-q2==1.10.0
 docutils==0.20.1
 et-xmlfile==1.1.0
 freetype-py==2.3.0
