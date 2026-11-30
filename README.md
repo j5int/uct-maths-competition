@@ -47,54 +47,73 @@ A step by step series of instructions on how to get a development env running.
 
 ### 1. Fork and Clone UCT Maths repository
 
-```
-~/work$ git clone https://github.com/j5int/uct-maths-competition.git
-```
+It is generally safest to create your own fork of the repository and work from feature branches on your fork.
 
+Clone your fork (in your work folder):
 
-* Setup your virtualenv
-
-(change to uv project)
-
-Linux:
-
-```
-~/work$ sudo pip install virtualenv
-~/work$ mkdir venv
-~/work$ cd work/venv
-~/work/venv$ virtualenv uctmaths_venv
-~/work/venv$ cd uctmaths_venv
-~/work/venv/uctmaths_venv$ source bin/activate
+```bash
+git clone <your-fork-url>
 ```
 
-Windows:
+Alternatively, clone the main repository directly:
 
-```
-~/work$ pip install virtualenv
-~/work$ mkdir venv
-~/work$ cd venv
-~/work/venv$ virtualenv uctmaths_venv
-~/work/venv$ cd uctmaths_venv/Scripts
-~/work/venv/uctmaths_venv/Scripts$ activate
-```
-Using uv
-
-* Install requirements for uct-maths-competition (Django 1.11.29 and other libraries)
-
-```
-(uctmaths_venv)$ cd ~/work/uct-maths-competition
-(uctmaths_venv)~/work/uct-maths-competition$ pip install -r req.txt 
+```bash
+git clone https://github.com/j5int/uct-maths-competition.git
 ```
 
-*Note: most of the libraries are extremely out of date. Updating any of them should be done with care. The project was originally developed in Django 1.6, and upgraded to 1.11.29 by us in January 2022. There might be bugs introduced by that upgrade that we missed. Many features used in Django 1.6 have since been deprecated.*
 
-* Create a "uctmaths" database and user on postgres
+### 2. Create your virtual environment
+
+
+##### Linux / macOS 
+
+```bash
+cd uct-maths-competition
+uv venv -p 3.10
+source .venv/bin/activate
+```
+
+#### Windows (PowerShell)
+
+```powershell
+cd uct-maths-competition
+uv venv -p 3.10
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Requirements
+
+```bash
+cd uctMaths
+uv pip install -r requirements.txt
+```
+
+> **Note**
+>
+> This project has been upgraded multiple times over its lifetime. When upgrading dependencies, review compatibility carefully and test all critical functionality before deploying changes.
+
+### 4. Create a PostgresSQL Database
+
+This can be done by going into pgAdmin4 then create a "uctmaths" database and user and grant appropriate permissions. 
+
+### 5. Configure Application Settings
+
+
 
 * Create a file `uctMaths/uctMaths/settings.ini` based off of the example [uctMaths/uctMaths/EXAMPLE_settings.ini](uctMaths/EXAMPLE_settings.ini).
-    * Database settings refer to your postgres database settings.
-    * The secret key can be set manually but should be something difficult to crack as it is used for encryption
-    * TEMPLATE_DIR should be the absolute path to `uctMaths/competition/interface` in your filesystem.
-    * Mail settings can be configured with Mailhog.
+
+* Update the following settings: 
+    * **Database settings:** Configure the PostgreSQL connection details for your local environment.
+    * **Secret Key:** The secret key can be set manually but should be something difficult to crack as it is used for encryption
+    * **TEMPLATE_DIR:** should be the absolute path to `uctMaths/competition/interface` in your filesystem.
+    * **Mail settings:** For local development you can use:
+        * Mailhog
+        * Django's console email backend
+        * A test SMTP server
+
+> **Important**
+>
+> If using a copy of the production database, ensure emails are not sent to real users.
 
 * Sync database (create tables based on your Django models) and create superuser
 
