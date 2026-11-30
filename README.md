@@ -1,19 +1,56 @@
 # UCT Maths Competition
 
-The website [https://portal.uctmathscompetition.org.za/](https://portal.uctmathscompetition.org.za/) is the live version of this project. The system allows teachers to sign-up their school and students for the upcoming UCT Mathematics Competition. Once that is done, the admins are able to allocate all students to venues for the competition and then record their scores and allocate prizes afterwards. It provides the admins with extra features to make distribution of answer sheets and results easier.
+The UCT Maths Competition portal powers the registration and administration of the annual University of Cape Town Mathematics Competition.
+The live version of the website is available at:
+
+[https://portal.uctmathscompetition.org.za/](https://portal.uctmathscompetition.org.za/) 
+ 
+The system allows teachers to sign-up their school and students for the upcoming UCT Mathematics Competition. Once that is done, the admins are able to allocate all students to venues for the competition and then record their scores and allocate prizes afterwards. It provides the admins with extra features to make distribution of answer sheets and results easier.
 
 ## Getting Started
 
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. 
 
-### Installation and set-up
+## Prerequisites
 
-A step by step series of instructions on how to get a development env running. This project runs on Python 2.10
-* Clone UCT Maths repository
+Install the following software before setting up the project:
+
+- Python 3.10
+- PostgreSQL
+- Redis
+- uv (you don't need uv but it is recommended and the steps following use it)
+
+### Redis on Windows
+
+Redis is not officially supported on Windows. If you are developing on Windows, it is recommended to run Redis through WSL (Windows Subsystem for Linux).
+
+Microsoft's installation guide:
+
+https://learn.microsoft.com/en-us/windows/wsl/install
+
+After installing WSL, you can install Redis inside your Linux distribution:
+
+```bash
+sudo apt update
+sudo apt install redis-server
+```
+
+Start Redis:
+
+```bash
+redis-server
+```
+
+## Installation and set-up
+
+A step by step series of instructions on how to get a development env running. 
+
+### 1. Fork and Clone UCT Maths repository
 
 ```
 ~/work$ git clone https://github.com/j5int/uct-maths-competition.git
 ```
+
 
 * Setup your virtualenv
 
@@ -40,6 +77,7 @@ Windows:
 ~/work/venv$ cd uctmaths_venv/Scripts
 ~/work/venv/uctmaths_venv/Scripts$ activate
 ```
+Using uv
 
 * Install requirements for uct-maths-competition (Django 1.11.29 and other libraries)
 
