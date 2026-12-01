@@ -43,7 +43,7 @@ redis-server
 
 ## Installation and set-up
 
-A step by step series of instructions on how to get a development env running. 
+A step-by-step guide for setting up a local development environment.
 
 ### 1. Fork and Clone UCT Maths repository
 
@@ -60,19 +60,15 @@ Alternatively, clone the main repository directly:
 ```bash
 git clone https://github.com/j5int/uct-maths-competition.git
 ```
-
-
 ### 2. Create your virtual environment
 
-
-##### Linux / macOS 
+#### Linux / macOS 
 
 ```bash
 cd uct-maths-competition
 uv venv -p 3.10
 source .venv/bin/activate
 ```
-
 #### Windows (PowerShell)
 
 ```powershell
@@ -92,13 +88,11 @@ uv pip install -r requirements.txt
 >
 > This project has been upgraded multiple times over its lifetime. When upgrading dependencies, review compatibility carefully and test all critical functionality before deploying changes.
 
-### 4. Create a PostgresSQL Database
+### 4. Create a PostgreSQL Database
 
-This can be done by going into pgAdmin4 then create a "uctmaths" database and user and grant appropriate permissions. 
+Using pgAdmin 4, create a database named uctmaths, create a database user, and grant the user appropriate permissions on the database.
 
 ### 5. Configure Application Settings
-
-
 
 * Create a file `uctMaths/uctMaths/settings.ini` based off of the example [uctMaths/uctMaths/EXAMPLE_settings.ini](uctMaths/EXAMPLE_settings.ini).
 
@@ -115,33 +109,34 @@ This can be done by going into pgAdmin4 then create a "uctmaths" database and us
 
 ### 6. Apply Migrations and Create a Superuser
 
-Navigate to the Django project directory
-
-Create and apply migrations:
+From the `uctMaths` directory create and apply migrations:
 
 ```bash
-(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ uv run python manage.py makemigrations #TODO: I don't think this works investigate
-
-(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ uv run python manage.py migrate
+uv run python manage.py makemigrations #TODO: I don't think this works investigate
+uv run python manage.py migrate
 ```
 Create a superuser:
 
 ```bash
-(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ uv run python manage.py createsuperuser
+uv run python manage.py createsuperuser
 ```
 
 ### 7. Start the Django Server
 
+From the `uctMaths` directory
+
 ```bash
-(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ uv run python manage.py runserver
+uv run python manage.py runserver
 ```
 
 ### 8. Start background task processing
 
 Ensure redis is running. Open a second terminal and run:
 
+From the `uctMaths` directory
+
 ```bash
-(uctmaths_venv)~/work/uct-maths-competition/uctMaths$ python manage.py qcluster
+uv run python manage.py qcluster
 ```
 This handles background tasks that would be too slow for the server to handle. For example, generating all answer sheets and sending emails to all schools.
 
@@ -149,11 +144,11 @@ This handles background tasks that would be too slow for the server to handle. F
 
 User-facing website:
 
-[localhost:8000](http://localhost:8000) 
+http://localhost:8000
 
-Admin website
+Admin interface
 
-[localhost:8000/admin](http://localhost:8000/admin) 
+http://localhost:8000/admin
 
 You will need a superuser account to access the Django administration interface.
 
@@ -173,13 +168,11 @@ If you are provided with a `.sql.gz` file, extract the contained `.sql` file usi
 - WinRAR
 - `gunzip`
 
-
 Using the terminal, navigate to the directory where the SQL file was saved. You can now import the database by running
 ```
 psql -U postgres uctmaths < (filename).sql
 ```
 where you can replace "postgres" with the name of the user owning the database (chances are it will also be "postgres").
-
 
 ## Modifying database models (TODO: come back and fix this up)
 The Django workflow is that changes to database models should only be done in a `model.py` file. 
@@ -203,7 +196,6 @@ Check if there are migrations that need to be made every time you pull.
 ## Where to look
 There are some good docs in [docs/userdoc](docs/userdoc) and [docs/readme](docs/readme). These were written in 2014, so are quite out of date.
 
-
 ### [uctMaths/manage.py](uctMaths/manage.py) 
 
 This is the main file which you will typically run with:
@@ -211,19 +203,15 @@ This is the main file which you will typically run with:
 ```bash
 uv run manage.py runserver
 ```
-
-
 ### [uctMaths/uctMaths](uctMaths/uctMaths) 
 
 This directory mainly contains configuration and settings for the server. 
 
 Most of the useful files are in [uctMaths/competition](uctMaths/apps/competition).
 
-
 ### [uctMaths/apps/competition/models.py](uctMaths/apps/competition/models.py)
 
 All of the classes which are used for turning database entities into objects in Python. The class attributes will match the columns in the database tables.
-
 
 ### [uctMaths/apps/competition/admin.py](uctMaths/apps/competition/admin.py) 
 
@@ -239,18 +227,15 @@ To add new actions (items in the drop-down menu):
 
 Action buttons can be created for actions that are independent of the selected items. Add a URL for the button's method, and then add a button to the HTML file referenced in the `change_list_template` field.
 
-
 ###  [uctMaths/competition/compadmin.py](uctMaths/apps/competition/compadmin.py)
  
 The methods in [admin.py](uctMaths/apps/competition/admin.py) call functions in this file. This is where the actions get performed.
-
 
 ### [uctMaths/competition/urls.py](uctMaths/apps/competition/urls.py)
 
 Maps URLs to functions. 
 
 If you want to add new buttons and pages, this is likely where you will do it.
-
 
 ### [uctMaths/competition/views.py](uctMaths/apps/competition/views.py): 
 
