@@ -1,4 +1,4 @@
-<table width="550">
+<table width="550" style="font-size:7pt">
 
     <tr>
         <td>
@@ -62,7 +62,7 @@
                 <h2>Delivery Address</h2>
                 <p>{{ delivery_address|linebreaks }}</p>
 		{% if contact_phone%}<p><b>Phone:</b> {{ contact_phone }}</p>{% endif%}
-                <h2>Responsible Teacher</h2>
+                <h2 style="margin-bottom: 1px">Responsible Teacher</h2>
                 {% csrf_token %}
                 <table width="500">
                     <tr>
@@ -84,7 +84,7 @@
                         <td>{{responsible_teacher.email_personal}}</td>
                     </tr>
                 </table>
-                <h2>Alternate Responsible Teacher</h2>
+                <h2 style="margin-bottom: 1px">Alternate Responsible Teacher</h2>
                 {% csrf_token %}
                 <table width="500">
                     <tr>
