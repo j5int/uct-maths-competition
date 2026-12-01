@@ -40,6 +40,9 @@ Start Redis:
 ```bash
 redis-server
 ```
+For more information on redis:
+
+https://redis.io/
 
 ## Installation and set-up
 
@@ -90,7 +93,7 @@ uv pip install -r requirements.txt
 
 ### 4. Create a PostgreSQL Database
 
-Using pgAdmin 4, create a database named uctmaths, create a database user, and grant the user appropriate permissions on the database.
+Using pgAdmin 4, create a database named 'uctmaths', create a database user, and grant the user appropriate permissions on the database.
 
 ### 5. Configure Application Settings
 
@@ -112,7 +115,7 @@ Using pgAdmin 4, create a database named uctmaths, create a database user, and g
 From the `uctMaths` directory create and apply migrations:
 
 ```bash
-uv run python manage.py makemigrations #TODO: I don't think this works investigate
+uv run python manage.py makemigrations
 uv run python manage.py migrate
 ```
 Create a superuser:
@@ -154,7 +157,7 @@ You will need a superuser account to access the Django administration interface.
 
 ## Loading a Production Database Backup
 
-Following the steps outlined here, you will have a clean database. 
+Following the steps outlined above, you will have a clean database. 
 
 You should ask one of the admins of the official website to provide a copy of the live database. 
 
@@ -174,7 +177,7 @@ psql -U postgres uctmaths < (filename).sql
 ```
 where you can replace "postgres" with the name of the user owning the database (chances are it will also be "postgres").
 
-## Modifying database models (TODO: come back and fix this up)
+## Modifying database models 
 The Django workflow is that changes to database models should only be done in a `model.py` file. 
 
 For example: [uctMaths/competition/model.py](uctMaths/apps/competition/model.py). 
@@ -201,7 +204,7 @@ There are some good docs in [docs/userdoc](docs/userdoc) and [docs/readme](docs/
 This is the main file which you will typically run with:
 
 ```bash
-uv run manage.py runserver
+uv run python manage.py runserver
 ```
 ### [uctMaths/uctMaths](uctMaths/uctMaths) 
 
