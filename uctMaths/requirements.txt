@@ -2,11 +2,11 @@ arabic-reshaper==3.0.0
 asgiref==3.13.0
 asn1crypto==1.5.1
 certifi==2026.11.20
-cffi==1.16.0
+cffi==2.1.1
 charset-normalizer==3.3.2
 click==8.1.7
 configparser==6.0.0
-cryptography==41.0.5
+cryptography==50.0.2
 cssselect2==0.7.0
 defusedxml==0.7.1
 diff-match-patch==20230430
@@ -34,9 +34,8 @@ pycairo==1.25.1
 pycparser==2.21
 pyHanko==0.20.1
 pyhanko-certvalidator==0.24.1
-PyJWT==2.15.1 
-pypdf==3.17.1
-PyPDF2==3.0.1
+PyJWT==2.15.1
+pypdf==7.2.0
 pypng==0.20220715.0
 python-bidi==0.4.2
 pytz==2023.3.post1
