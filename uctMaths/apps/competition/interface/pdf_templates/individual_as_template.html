@@ -15,9 +15,15 @@
             line-height: 100%; text-align: left; font-size:12pt; font-family:'Univers',sans-serif;
             border-width: 0px;
         }
+        tr.question-row td {
+          padding-bottom: 5px;
+          padding-top: 5px;
+        }
         td {
           border: 1px solid black;
           vertical-align: middle;
+          padding-top: 9px;
+          padding-bottom: 9px;
         }
         td.noborder{
             line-height: 100%; text-align: left; font-size:12pt; font-family:'Univers',sans-serif;
@@ -32,7 +38,7 @@
         }
         @page {
             size: a4 landscape;
-            margin:0.1cm 0.5cm 0.1cm 0.5cm;
+            margin:0.5cm 0.5cm 0.1cm 0.5cm;
             }
 
         </style>
@@ -75,7 +81,7 @@
       <br/>
 
       <table align = "center" width = 80% style="text-align:center; font-size:11pt; font-family:'Univers',sans-serif; padding: 10%; font-weight: bold; ">
-        <tr  style="padding-top: 3px; background-color: lightgray; line-height: 100%;">
+        <tr class="question-row" style="background-color: lightgray; line-height: 100%;">
           <td width=25% >Question number</td>
           <td width=5% >1</td>
           <td width=5% >2</td>
@@ -105,7 +111,7 @@
           <td width=25% >Antwoord nommer</td>
 
         </tr>
-        <tr style="padding-top: 3px; background-color: lightgray; line-height: 100%;">
+        <tr class="question-row" style="background-color: lightgray; line-height: 100%;">
           <td width=25% >Question number</td>
           <td width=5% >11</td>
           <td width=5% >12</td>
@@ -135,7 +141,7 @@
           <td width=25% >Antwoord nommer</td>
 
         </tr>
-        <tr style="padding-top: 3px; background-color: lightgray; line-height: 100%;">
+        <tr class="question-row" style="background-color: lightgray; line-height: 100%;">
           <td width=25% >Question number</td>
           <td width=5% >21</td>
           <td width=5% >22</td>
