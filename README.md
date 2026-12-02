@@ -18,7 +18,7 @@ Install the following software before setting up the project:
 - Python 3.11
 - PostgreSQL
 - Redis
-- uv (you don't need uv but it is recommended and the following  steps use it)
+- uv (you don't need uv but it is recommended and the following steps use it)
 
 ### Redis on Windows
 
