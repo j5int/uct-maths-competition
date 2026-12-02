@@ -15,7 +15,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 Install the following software before setting up the project:
 
-- Python 3.10
+- Python 3.11
 - PostgreSQL
 - Redis
 - uv (you don't need uv but it is recommended and the following  steps use it)
@@ -54,37 +54,37 @@ It is generally safest to create your own fork of the repository and work from f
 
 Clone your fork (in your work folder):
 
-```bash
-git clone <your-fork-url>
+```
+~/work$ git clone <your-fork-url>
 ```
 
 Alternatively, clone the main repository directly:
 
-```bash
-git clone https://github.com/j5int/uct-maths-competition.git
+```
+~/work$ git clone https://github.com/j5int/uct-maths-competition.git
 ```
 ### 2. Create your virtual environment
 
 #### Linux / macOS 
 
-```bash
-cd uct-maths-competition
-uv venv -p 3.10
-source .venv/bin/activate
+```
+~/work$ cd uct-maths-competition
+~/work/uct-maths-competition$ uv venv -p 3.11
+~/work/uct-maths-competition$ source .venv/bin/activate
 ```
 #### Windows (PowerShell)
 
 ```powershell
-cd uct-maths-competition
-uv venv -p 3.10
-.venv\Scripts\Activate.ps1
+PS C:\work> cd uct-maths-competition
+PS C:\work\uct-maths-competition> uv venv -p 3.11
+PS C:\work\uct-maths-competition> .venv\Scripts\Activate.ps1
 ```
 
 ### 3. Install Requirements
 
 ```bash
-cd uctMaths
-uv pip install -r requirements.txt
+(uct-maths-competition)~/work/uct-maths-competition$ cd uctMaths
+(uct-maths-competition)~/work/uct-maths-competition/uctMaths$ uv pip install -r requirements.txt
 ```
 
 > **Note**
@@ -97,9 +97,11 @@ Using pgAdmin 4, create a database named 'uctmaths', create a database user, and
 
 ### 5. Configure Application Settings
 
-* Create a file `uctMaths/uctMaths/settings.ini` based off of the example [uctMaths/uctMaths/EXAMPLE_settings.ini](uctMaths/EXAMPLE_settings.ini).
+* Create a file `uctMaths/settings.ini` based off of the example [uctMaths/EXAMPLE_settings.ini](uctMaths/EXAMPLE_settings.ini).
 
 * Update the following settings: 
+    * **DEBUG:** Needs to be set to True for development.IF set to false, then `settings.ALLOWED_HOSTS` must be set in `
+    `\uct-maths-competition\uctMaths\settings.py` 
     * **Database settings:** Configure the PostgreSQL connection details for your local environment.
     * **Secret Key:** The secret key can be set manually but should be something difficult to crack as it is used for encryption
     * **TEMPLATE_DIR:** should be the absolute path to `uctMaths/competition/interface` in your filesystem.
@@ -115,13 +117,13 @@ Using pgAdmin 4, create a database named 'uctmaths', create a database user, and
 From the `uctMaths` directory create and apply migrations:
 
 ```bash
-uv run python manage.py makemigrations
-uv run python manage.py migrate
+(uct-maths-competition)~/work/uct-maths-competition/uctMaths$ uv run python manage.py makemigrations
+(uct-maths-competition)~/work/uct-maths-competition/uctMaths$ uv run python manage.py migrate
 ```
 Create a superuser:
 
 ```bash
-uv run python manage.py createsuperuser
+(uct-maths-competition)~/work/uct-maths-competition/uctMaths$ uv run python manage.py createsuperuser
 ```
 
 ### 7. Start the Django Server
@@ -129,7 +131,7 @@ uv run python manage.py createsuperuser
 From the `uctMaths` directory
 
 ```bash
-uv run python manage.py runserver
+(uct-maths-competition)~/work/uct-maths-competition/uctMaths$ uv run python manage.py runserver
 ```
 
 ### 8. Start background task processing
@@ -139,7 +141,7 @@ Ensure redis is running. Open a second terminal and run:
 From the `uctMaths` directory
 
 ```bash
-uv run python manage.py qcluster
+(uct-maths-competition)~/work/uct-maths-competition/uctMaths$ uv run python manage.py qcluster
 ```
 This handles background tasks that would be too slow for the server to handle. For example, generating all answer sheets and sending emails to all schools.
 
@@ -180,11 +182,11 @@ where you can replace "postgres" with the name of the user owning the database (
 ## Modifying database models 
 The Django workflow is that changes to database models should only be done in a `model.py` file. 
 
-For example: [uctMaths/competition/model.py](uctMaths/apps/competition/model.py). 
+For example: [uctMaths/apps/competition/models.py](uctMaths/apps/competition/model.py). 
 
 After you have changed a model, rerun:
 ```bash
-uv run python manage.py makemigrations
+(uct-maths-competition)~/work/uct-maths-competition/uctMaths$ uv run python manage.py makemigrations
 uv run python manage.py migrate
 ```
 
@@ -210,7 +212,7 @@ uv run python manage.py runserver
 
 This directory mainly contains configuration and settings for the server. 
 
-Most of the useful files are in [uctMaths/competition](uctMaths/apps/competition).
+Most of the useful files are in [uctMaths/apps/competition](uctMaths/apps/competition).
 
 ### [uctMaths/apps/competition/models.py](uctMaths/apps/competition/models.py)
 
@@ -230,17 +232,17 @@ To add new actions (items in the drop-down menu):
 
 Action buttons can be created for actions that are independent of the selected items. Add a URL for the button's method, and then add a button to the HTML file referenced in the `change_list_template` field.
 
-###  [uctMaths/competition/compadmin.py](uctMaths/apps/competition/compadmin.py)
+###  [uctMaths/apps/competition/compadmin.py](uctMaths/apps/competition/compadmin.py)
  
 The methods in [admin.py](uctMaths/apps/competition/admin.py) call functions in this file. This is where the actions get performed.
 
-### [uctMaths/competition/urls.py](uctMaths/apps/competition/urls.py)
+### [uctMaths/apps/competition/urls.py](uctMaths/apps/competition/urls.py)
 
 Maps URLs to functions. 
 
 If you want to add new buttons and pages, this is likely where you will do it.
 
-### [uctMaths/competition/views.py](uctMaths/apps/competition/views.py): 
+### [uctMaths/apps/competition/views.py](uctMaths/apps/competition/views.py): 
 
 The URLs map to functions here. 
 
