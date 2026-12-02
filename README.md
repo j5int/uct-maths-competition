@@ -182,7 +182,7 @@ where you can replace "postgres" with the name of the user owning the database (
 ## Modifying database models 
 The Django workflow is that changes to database models should only be done in a `model.py` file. 
 
-For example: [uctMaths/apps/competition/models.py](uctMaths/apps/competition/model.py). 
+For example: [uctMaths/apps/competition/models.py](uctMaths/apps/competition/models.py). 
 
 After you have changed a model, rerun:
 ```bash
